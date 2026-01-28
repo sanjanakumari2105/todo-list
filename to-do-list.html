@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To_Do_List</title>
+    <style>
+        .container{
+            height:auto;
+            width:300px;     
+            border:2px solid black;
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+            margin: auto;
+        }
+
+        #input{
+            border-radius: 5px;
+            
+        }
+
+        #btn{
+          border-radius:5px;
+          background-color: blue;  
+          margin-left: 25px;
+        }
+    </style>
+
+</head>
+<body>
+    <h1 style="text-align:center">TO DO LIST</h1>
+    <div class="container" >
+         
+
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        <p>TO_DO_LIST</p>
+                        <input id="input" type="text" placeholder="Enter Your Task">
+                        <button id="btn">Add</button>
+                    </th>
+                </tr>
+            </thead>
+            <tbody id="display">
+                       
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        let inputTag=document.getElementById('input');
+        let btnTag=document.getElementById('btn');
+        let displayTag = document.getElementById('display');
+         
+        let task=JSON.parse(localStorage.getItem('task'))||[];
+
+        display(task)
+        btnTag.addEventListener('click',()=>{
+            if(inputTag.value.trim()==""){
+                alert("To-Do_list Should not  be empty")
+                
+            }
+            else{
+                if(btnTag.textContent == 'Add'){
+                    task.unshift(inputTag.value.trim());
+                }
+                else{
+                    btnTag.textContent =='UPDATE'
+                    task[updateIndex]=inputTag.value;
+                }
+
+                
+                localStorage.setItem('task',JSON.stringify(task));
+                inputTag.value ="";
+                display(task);
+               
+ 
+            }
+
+        })
+
+        function display(task){
+            let html='';
+
+            task.forEach((e,i)=>{
+                html+=` <tr style="width:150px; margin-left:15px;">                    
+        
+                            <span> ${e}</span>
+                            <button onclick='remove(${i})' style="float:right; width:50px; background-color:red;margin">delete</button>
+                            <button onclick='edit(${i})'style="float:right">edit</button>
+                            
+
+                        </tr>`    
+                
+            });
+         
+            displayTag.innerHTML=html;
+            // console.log(displayTag)
+            
+            
+        }
+
+        function remove(i){
+            task.splice(i,1)
+            display(task)
+        }
+
+        
+        document.addEventListener('keydown',(e)=>{
+            if(e.key==="Enter"){
+                 if(inputTag.value==""){
+                alert("To-Do_list Should not  be empty")
+                
+            }
+            else{
+                task.unshift(inputTag.value.trim());
+                localStorage.setItem('task',JSON.stringify(task));
+                inputTag.value ="";
+                display(task);
+ 
+            }
+
+            }
+        }) 
+
+        function edit(i){
+            
+            inputTag.value = task[i];
+            btnTag.textContent ='UPDATE'
+            updateIndex=i;
+        }
+
+        document.addEventListener('keydown',(e)=>{
+            if(e.key=='Delete'){
+              task.splice(task.length-1,1)
+              display(task)
+              console.log(task.length)
+            }
+        })
+    </script>
+</body>
+</html> 
